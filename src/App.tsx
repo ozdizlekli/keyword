@@ -351,7 +351,22 @@ function OverviewPage({
 
 // ─── SERP Overview page ───────────────────────────────────────────────────────
 function SerpPage({ sector, keyword }: { sector: string; keyword: string }) {
-  const results = useMemo(() => getSerpResults(sector), [sector]);
+  const results = useMemo(() => {
+    const mock = getSerpResults(sector);
+    // Eğer gelen mock veri "Otomotiv" ise ve aradığımız şey otomotiv değilse, kelimeye özel dinamik siteler uydur!
+    if (sector.toLowerCase() !== "otomotiv" && mock[0]?.domain === "sahibinden.com") {
+      const cleanWord = (keyword || sector).replace(/\s+/g, "").toLowerCase();
+      const displayWord = keyword || sector;
+      return [
+        { position: 1, prevPosition: 1, domain: `eniyi${cleanWord}.com`, title: `En İyi ${displayWord} Fiyatları ve Modelleri`, url: `eniyi${cleanWord}.com/kategori`, traffic: 37400, trafficCost: 1400, keywordsTotal: 1800, dt: 89, pt: 27, backlinks: 282, referringDomains: 242, features: ["reviews", "sitelinks"] as SerpFeature[] },
+        { position: 2, prevPosition: 3, domain: `ucuz${cleanWord}al.net`, title: `${displayWord} Satın Al - İndirimli Ürünler`, url: `ucuz${cleanWord}al.net`, traffic: 32900, trafficCost: 2100, keywordsTotal: 1900, dt: 75, pt: 15, backlinks: 7, referringDomains: 0, features: ["reviews"] as SerpFeature[] },
+        { position: 3, prevPosition: 2, domain: `${cleanWord}rehberi.org`, title: `${displayWord} Nedir, Nasıl Seçilir? - Dev Rehber`, url: `${cleanWord}rehberi.org/anasayfa`, traffic: 18200, trafficCost: 890, keywordsTotal: 1200, dt: 62, pt: 18, backlinks: 145, referringDomains: 98, features: ["images", "ads"] as SerpFeature[] },
+        { position: 4, prevPosition: 4, domain: `${cleanWord}blog.com`, title: `${displayWord} Hakkında Bilmeniz Gereken Her Şey`, url: `${cleanWord}blog.com`, traffic: 12100, trafficCost: 450, keywordsTotal: 920, dt: 55, pt: 12, backlinks: 89, referringDomains: 64, features: ["paa", "images"] as SerpFeature[] },
+      ];
+    }
+    return mock;
+  }, [sector, keyword]);
+
   const kws = useMemo(() => getKeywords(sector, "similar"), [sector]);
   const mainKw = kws[0];
 
@@ -492,11 +507,13 @@ function SuggestionsPage({
   defaultTab,
   onAddToManager,
   managerKeywords,
+  data,
 }: {
   sector: string;
   defaultTab: TabType;
   onAddToManager: (kws: KeywordData[]) => void;
   managerKeywords: KeywordData[];
+  data: Record<string, KeywordData[]> | null;
 }) {
   const [activeTab, setActiveTab] = useState<TabType>(defaultTab);
   const [filterQuery, setFilterQuery] = useState("");
@@ -510,7 +527,9 @@ function SuggestionsPage({
   const [showFilterPanel, setShowFilterPanel] = useState(false);
   const [diffRange, setDiffRange] = useState<[number, number]>([0, 100]);
 
-  const allTabKws = useMemo(() => getKeywords(sector, activeTab), [sector, activeTab]);
+  const allTabKws = useMemo(() => {
+    return data ? (data[activeTab] || []) : getKeywords(sector, activeTab);
+  }, [sector, activeTab, data]);
 
   useEffect(() => {
     setActiveTab(defaultTab);
@@ -535,9 +554,11 @@ function SuggestionsPage({
 
   const tabCounts = useMemo(() => {
     const o: Record<TabType, number> = { similar: 0, related: 0, questions: 0, low_volume: 0 };
-    (["similar", "related", "questions", "low_volume"] as TabType[]).forEach(t => { o[t] = getKeywords(sector, t).length; });
+    (["similar", "related", "questions", "low_volume"] as TabType[]).forEach(t => { 
+      o[t] = data ? (data[t] ? data[t].length : 0) : getKeywords(sector, t).length; 
+    });
     return o;
-  }, [sector]);
+  }, [sector, data]);
 
   function toggleSort(col: typeof sortCol) {
     if (sortCol === col) setSortDir(d => d === "desc" ? "asc" : "desc");
@@ -977,8 +998,9 @@ export default function App() {
   const [error, setError] = useState<string | null>(null);
 
   async function handleSearch() {
-    const input = searchInput.trim() || selectedSector;
-    const sector = resolveSector(input) || selectedSector;
+    const input = searchInput.trim();
+    // Artık bilinmeyen kelimeleri Otomotiv'e zorlamıyoruz, direkt kendi adıyla sektör yapıyoruz:
+    const sector = input ? input : selectedSector; 
     
     setLoading(true);
     setError(null);
@@ -1235,6 +1257,7 @@ export default function App() {
                 defaultTab={suggestionsTab}
                 onAddToManager={addToManager}
                 managerKeywords={kmKeywords}
+                data={realData} // <-- EKSİK OLAN SATIR BURASI!
               />
             )}
             {activeView === "serp" && (
