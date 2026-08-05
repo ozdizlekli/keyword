@@ -4,6 +4,7 @@ import {
   type KeywordData, type TabType, type SearchIntent, type SerpFeature, type SerpResult,
 } from "./data/mockKeywords";
 import { fetchRealKeywords } from "./services/api";
+import { analyzeAndFilterKeywords } from "./services/keywordScoring";
 
 // Verileri CSV formatında indirmemizi sağlayan yardımcı fonksiyon
 function exportToCSV(data: any[], filename: string) {
@@ -985,9 +986,19 @@ export default function App() {
   
     try {
       if (apiConnected && apiToken) {
-        // 1. SENARYO: API BAĞLIYSA GERÇEK VERİYİ ÇEK
-        const data = await fetchRealKeywords({ sector, token: apiToken });
-        setRealData(data); // Gelen datayı state'e yaz
+        // 1. API'den ham veriyi çekiyoruz
+        const rawData = await fetchRealKeywords({ sector, token: apiToken });
+        
+        // 2. Her sekmeyi (tab) bizim matematiksel fonksiyondan geçirerek çöpleri eliyoruz
+        const scoredData = {
+          similar: analyzeAndFilterKeywords(rawData.similar as any, input) as any,
+          related: analyzeAndFilterKeywords(rawData.related as any, input) as any,
+          questions: analyzeAndFilterKeywords(rawData.questions as any, input) as any,
+          low_volume: analyzeAndFilterKeywords(rawData.low_volume as any, input) as any,
+        };
+
+        // 3. Filtrelenmiş ve skorlanmış temiz veriyi state'e yazıyoruz
+        setRealData(scoredData); 
       } else {
         // 2. SENARYO: DEMO MODU (Gerçek veriyi sıfırla, alt bileşenler mock kullansın)
         setRealData(null); 
@@ -1140,7 +1151,7 @@ export default function App() {
                     display: "flex", alignItems: "center", gap: 6, transition: "all .15s"
                   }}
                 >
-                  {s.icon} {s.label}
+                   {s.label}
                 </button>
               );
             })}
