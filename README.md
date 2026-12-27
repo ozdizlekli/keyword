@@ -7,14 +7,29 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/React-19-0f172a?style=flat-square&logo=react&logoColor=61DAFB" alt="React" />
-  <img src="https://img.shields.io/badge/TypeScript-5-0f172a?style=flat-square&logo=typescript&logoColor=3178C6" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/Vite-8-0f172a?style=flat-square&logo=vite&logoColor=646CFF" alt="Vite" />
-  <img src="https://img.shields.io/badge/Tailwind-4-0f172a?style=flat-square&logo=tailwindcss&logoColor=06B6D4" alt="Tailwind" />
-  <img src="https://img.shields.io/badge/Express-4-0f172a?style=flat-square&logo=express&logoColor=white" alt="Express" />
+  <img src="https://skillicons.dev/icons?i=react,ts,vite,tailwind,express&theme=light" alt="React, TypeScript, Vite, Tailwind, Express" />
 </p>
 
 > ℹ️ Hacim, CPC ve zorluk verisi **DataForSEO Labs** API’sinden alınır. SERP görünümü hâlâ örnek veridir.
+
+## 💡 Projenin Amacı
+
+İnsanlar bir ürünü ya da hizmeti Google’da hangi kelimelerle arıyor? Bu araç, **SEO** (organik arama) ve **SEM** (arama reklamcılığı) çalışmalarında bu soruyu tahminle değil veriyle yanıtlamak için geliştirildi.
+
+## 🎁 Kullanıcıya Ne Sağlar?
+
+| Soru | Araçtaki yanıtı |
+|---|---|
+| 🔎 Ne aranıyor? | Kök kelimeden yola çıkan anahtar kelime fikirleri |
+| 📈 Ne kadar aranıyor? | Aylık arama hacmi ve trend grafiği |
+| 🧗 Sıralanmak ne kadar zor? | Kelime zorluğu puanı |
+| 💰 Reklamı kaça gelir? | Tıklama başı maliyet (CPC) ve reklam rekabeti |
+| 🎯 Arayan ne istiyor? | Bilgi, ticari, işlem ve gezinme niyeti |
+| 🗂️ Nereden başlamalı? | Gruplar, fırsat skoru ve CSV’ye aktarılabilen kelime listesi |
+
+**Kimler için?** İçerik üreticileri, SEO ve dijital pazarlama ekipleri, web sitesine organik trafik çekmek isteyen işletmeler.
+
+**Örnek kullanım:** Elektrikli araç alanında bir site için “elektrikli araç” aratılır; arama hacmi yüksek, zorluğu düşük kelimeler seçilir, listeye eklenir ve içerik planına dönüştürülür.
 
 ## ✨ Özellikler
 
