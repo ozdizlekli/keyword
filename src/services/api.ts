@@ -22,7 +22,7 @@ interface FetchKeywordParams {
   token: string;
 }
 
-const BACKEND_ENDPOINT = import.meta.env.VITE_KEYWORD_BACKEND_URL ?? "https://api.senin-backend.com/v1/keyword-ideas";
+const BACKEND_ENDPOINT = import.meta.env.VITE_KEYWORD_BACKEND_URL ?? "http://localhost:8787/v1/keyword-ideas";
 
 /**
  * Backend proxy'den DataForSEO Labs "Keyword Ideas" ham sonuçlarını çeker.

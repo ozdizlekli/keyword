@@ -940,29 +940,29 @@ function ApiModal({ onClose, onConnect }: { onClose: () => void; onConnect: (tok
             <Ico.api />
           </div>
           <div>
-            <div style={{ fontWeight: 800, fontSize: 16, color: "#111827" }}>Google Ads API Bağlantısı</div>
+            <div style={{ fontWeight: 800, fontSize: 16, color: "#111827" }}>DataForSEO Bağlantısı</div>
             <div style={{ fontSize: 12, color: "#9ca3af", marginTop: 2 }}>Gerçek arama hacimleri ve CPC verileri</div>
           </div>
         </div>
         <div style={{ background: "#f9fafb", borderRadius: 8, padding: 14, marginBottom: 18, border: "1px solid #f3f4f6" }}>
           <div style={{ fontSize: 12, fontWeight: 700, color: "#374151", marginBottom: 6 }}>Endpoint</div>
           <code style={{ fontSize: 11, color: "#6b7280", fontFamily: "'DM Mono', monospace", lineHeight: 1.6 }}>
-            KeywordPlanIdeaService.GenerateKeywordIdeas<br/>
-            → searchVolume · averageCpc · competitionIndex
+            DataForSEO Labs · Keyword Ideas<br/>
+            → search_volume · cpc · keyword_difficulty
           </code>
         </div>
-        <label style={{ fontSize: 12, color: "#6b7280", fontWeight: 600, display: "block", marginBottom: 6 }}>API Developer Token</label>
+        <label style={{ fontSize: 12, color: "#6b7280", fontWeight: 600, display: "block", marginBottom: 6 }}>Uygulama şifresi (APP_TOKEN, tanımlı değilse boş bırak)</label>
         <input
           value={key}
           onChange={e => setKey(e.target.value)}
-          placeholder="AIza..."
+          placeholder="boş bırakılabilir"
           style={{ width: "100%", padding: "10px 14px", borderRadius: 8, border: "1px solid #e5e7eb", fontSize: 14, color: "#111827", outline: "none", fontFamily: "'DM Mono', monospace", marginBottom: 16 }}
         />
         <div style={{ display: "flex", gap: 10 }}>
           <button
             onClick={() => { 
-              if (key.length > 5) { 
-                onConnect(key); // Girilen token'ı yukarı (App.tsx'e) gönderiyoruz
+              if (true) { 
+                onConnect(key.trim() || "local"); // Girilen token'ı yukarı (App.tsx'e) gönderiyoruz
                 onClose(); 
               } 
             }}
@@ -1088,7 +1088,7 @@ export default function App() {
             </div>
           ) : (
             <div style={{ display: "flex", alignItems: "center", gap: 5, padding: "4px 10px", borderRadius: 16, background: "#f0fdf4", border: "1px solid #bbf7d0" }}>
-              <span style={{ fontSize: 11, color: "#16a34a", fontWeight: 600 }}>✓ Google Ads Bağlı</span>
+              <span style={{ fontSize: 11, color: "#16a34a", fontWeight: 600 }}>✓ Canlı Veri</span>
             </div>
           )}
           <button
@@ -1101,7 +1101,7 @@ export default function App() {
               cursor: "pointer", fontSize: 13, fontWeight: 600
             }}
           >
-            <Ico.api /> {apiConnected ? "API Bağlı" : "Google Ads API Bağla"}
+            <Ico.api /> {apiConnected ? "API Bağlı" : "Canlı Veriye Bağlan"}
           </button>
           <button
             onClick={() => setShowKM(!showKM)}
@@ -1130,7 +1130,7 @@ export default function App() {
           <span style={{ fontSize: 12, color: "#92400e" }}>
             <strong>Demo Modu:</strong> Gerçekçi örnek verilerle çalışıyorsunuz.{" "}
             <button onClick={() => setShowApiModal(true)} style={{ background: "none", border: "none", color: "#0F1F4B", cursor: "pointer", fontWeight: 700, textDecoration: "underline", padding: 0, fontSize: 12 }}>
-              Google Ads API bağlayarak
+              Canlı veriye bağlanarak
             </button>{" "}
             gerçek verilere ulaşın.
           </span>
